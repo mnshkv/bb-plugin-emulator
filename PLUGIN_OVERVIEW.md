@@ -1,0 +1,5 @@
+iOS simulators and Android emulators live in BB's right panel. Pick a device, start it, and use the screen directly: drag while you hold the pointer and the device follows in real time; tap, swipe, type, press Home/Back/Enter, and save screenshots.
+
+iOS reads the framebuffer directly through CoreSimulator and injects touch through SimulatorKit's Indigo HID, so a held drag is a continuous touch — no Simulator.app window required. Android starts emulators headless and streams the emulator's `streamScreenshot` gRPC output — up to ~50 fps while the screen changes — with DOWN/MOVE/UP motion events through a persistent adb shell. The same devices are available to agents as `bb emulator` commands and four agent tools, including screenshots returned as images.
+
+Everything runs locally. The plugin does not send device data anywhere. Android emulators started by the plugin run an unauthenticated gRPC port; use them on trusted networks only.
